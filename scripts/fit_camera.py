@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Project the five LUTs into Canon's active parametric Picture Style fields."""
+"""Project the LUTs into Canon's active parametric Picture Style fields."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -13,13 +14,15 @@ from g7xfilm.parametric import fit_lut
 from g7xfilm.pf3 import build_profile, calibrate_identity, encode_fields, parse_profile
 
 
-def main():
+def main(only=None):
     manifest_path = ROOT / "research/bake-manifest.json"
     manifest = json.loads(manifest_path.read_text())
     calibration = calibrate_identity((ROOT / "resources/neutral-calibration.pf3").read_bytes())
     destination = ROOT / "research/camera-fits"
     destination.mkdir(parents=True, exist_ok=True)
     for item in manifest["looks"]:
+        if only and item["id"] not in only:
+            continue
         lut = read_cube(ROOT / item["cube"])
         print("Fitting", item["name"], flush=True)
         fit = fit_lut(lut.table)
@@ -28,7 +31,7 @@ def main():
         # Keep the complete sampled look for camera compilation and a measured
         # approximation for desktop DPP preview; do not replace the dense look.
         camera = lut.table[::2, ::2, ::2] if lut.size == 65 else lut.table
-        encoded = build_profile(camera, item["title"], calibration)
+        encoded = build_profile(camera, item["title"], calibration, sharpness=item.get("sharpness", 0))
         fields = dict(parse_profile(encoded, calibration).fields)
         fields.update(fit)
         encoded = encode_fields(fields, calibration)
@@ -52,4 +55,7 @@ def main():
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", action="append", help="Fit only this look id; repeatable")
+    main(parser.parse_args().only)

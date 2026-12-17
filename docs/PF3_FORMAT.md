@@ -42,7 +42,8 @@ the model-`0x808` camera carrier; physical-camera rendering remains untested.
 `build_profile` starts with identity auxiliary matrices and straight curves.
 The film build adds separately fitted parametric metadata for desktop preview,
 as explained below. Default controls are contrast 0, saturation 0, color tone
-0, sharpness strength 0, fineness 2 and threshold 4. Titles are limited to 31
+0, sharpness strength 0, fineness 2 and threshold 4. The released profiles set
+sharpness strength 5 through the bake's per-look `sharpness` value. Titles are limited to 31
 printable ASCII bytes.
 
 ## Camera table and desktop approximation are parallel representations
@@ -107,7 +108,7 @@ The initial compatible stream was learned from a private inspection input,
 then used to serialize entirely caller-authored metadata and mathematical
 tables. Original reference bytes and derived factor arrays are not committed.
 Public CI can learn the compatible stream from this project's own identity
-profile and deterministically regenerate all five film styles without a
+profile and deterministically regenerate all fifteen film styles without a
 private fixture, a download, or an installed Canon runtime.
 
 You may alternatively provide another compatible identity profile that you

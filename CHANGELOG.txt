@@ -1,3 +1,56 @@
+G7X Film Lab, unreleased
+
+- Remove the preview sheets (previews/) and START-HERE.html. Examples are now on
+  one page: index.html, also at https://verbalius.github.io/g7x-film-lab/
+- Give the camera files readable names, such as Portra-400+.PF3 instead of
+  G7P400P.PF3. Only the file names changed, so looks already on a camera stay
+  valid. docs/VALIDATION.md lists the earlier names of the original five.
+- Add scripts/update_photos.py: put CR3 files in examples/source, run it, and
+  the examples, credits and site are rebuilt. See docs/ADD_PHOTOS.md.
+- Give the comparison site a neutral dark grey theme and let each side show the
+  original or any look, so two looks can be compared directly.
+- Brighten three dark example photographs (+0.5 to +1.5 EV) before the looks
+  are applied. The looks themselves are unchanged.
+- Add graded HP5 Plus+ (HP5-Plus+.PF3) and Infrared Color+ (Infrared-Color+.PF3) looks:
+  more of the stock's own contrast, with lifted midtones; Infrared Color+ also
+  has richer reds and bluer teals. Not checked with native Canon software.
+- Add an HP5 Plus look (HP5-Plus.PF3, stock hp5plus400, black and white) and an
+  Infrared Color look (Infrared-Color.PF3, stock infraredcolor) from the same pinned
+  Fotufilm revision. Infrared Color is a creative false-colour stock worked out
+  from visible RGB, with a fixed black-point correction (negative fade) because
+  the model's own black is about 0.08. Neither PF3 has been checked with native
+  Canon software. Existing looks are unchanged.
+- Add five graded "+" looks: Kodachrome 64+, Portra 400+, Gold 200+,
+  Ektar 100+ and Pro 400H+ (G7K64P, G7P400P, G7G200P, G7E100P, G7F400P).
+  They keep more of the film's own contrast and colour cast, then get a fixed
+  creative grade (Oklab brightness, fade, saturation, hue bands and
+  shadow/highlight tints); Kodachrome 64+ is brighter. The six measured looks
+  are unchanged. The + PF3s have not been checked with native Canon software.
+- Compare the examples with Canon Standard instead of the neutral development,
+  using a table fitted to a DPReview studio RAW shot in Standard
+  (scripts/fit_standard.py).
+- Add a Kodachrome 64 look from the same pinned Fotufilm revision: a reversal
+  stock viewed as a direct positive, with stock-ramp share 0.65, black 0.015
+  and white 0.920 (limited by the clear film base). Its PF3 has not been
+  checked with native Canon software.
+- Add a datasheet check of its characteristic curves against Kodak E-55.
+- Set camera sharpness strength 5 (fineness 2, threshold 4) in all
+  PF3s, matching the owner's preferred style. Sharpness is a camera control and
+  does not change the LUTs. For the original five, only control 0x1030 changed;
+  their Canon native receipts refer to the otherwise identical strength-0 files,
+  which validate.py rebuilds and checks.
+- Name the look Kodachrome 64 (Kodachrome-64.PF3).
+- Replace the example photographs with seven own G7 X Mark III RAW
+  files developed neutrally at
+  1920 px by scripts/develop_examples.py, with look renders at 1920 px; RAW
+  files are never packaged.
+- Explain how the looks differ in the guide.
+- Add a GitHub Pages comparison site (index.html).
+- Add sources and references to the README; this tree is a fork of
+  Nielk74/g7x-film-lab maintained at verbalius/g7x-film-lab.
+- Add an optional midtone_gamma to the display shaper (default 1.0 leaves
+  every existing look unchanged) and a per-look stock id to the bake.
+
 G7X Film Lab 0.1.0
 
 Original film data: Fotufilm, Copyright 2026 MUAStudio Inc.

@@ -1,6 +1,6 @@
 # Film data, LUTs and Picture Styles
 
-The five film profiles in `data/film-profiles/` are by **Fotufilm**,
+The eight film profiles in `data/film-profiles/` are by **Fotufilm**,
 **Copyright 2026 MUAStudio Inc.**, https://fotufilm.com, licensed under
 **Creative Commons Attribution-ShareAlike 4.0 International**.
 
@@ -24,4 +24,4 @@ The original mathematical `resources/neutral-calibration.pf3` contains no film
 profile data and is covered by the project's MIT license.
 
 Film and camera names identify reference materials and compatibility. The
-project is independent of Canon, Kodak, Fujifilm and Fotufilm.
+project is independent of Canon, Kodak, Fujifilm, Ilford and Fotufilm.

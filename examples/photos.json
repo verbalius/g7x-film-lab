@@ -1,0 +1,9 @@
+[
+  {"raw": "IMG_9059.CR3", "title": "Salvia and red flowers", "role": "colour", "brighten": 0, "crop": 1.0},
+  {"raw": "IMG_9367.CR3", "title": "Street corner", "role": "gallery", "brighten": 0.5, "crop": 0.72},
+  {"raw": "IMG_9554.CR3", "title": "Boats on a calm bay", "role": "main", "brighten": 0, "crop": 1.0},
+  {"raw": "IMG_8982.CR3", "title": "Exhibition hall at dusk", "role": "gallery", "brighten": 0, "crop": 1.0},
+  {"raw": "IMG_9417.CR3", "title": "Geese by a pond", "role": "gallery", "brighten": 0.75, "crop": 1.0},
+  {"raw": "IMG_9549.CR3", "title": "Fishing nets and floats", "role": "gallery", "brighten": 0, "crop": 1.0},
+  {"raw": "IMG_9557.CR3", "title": "Dog on a tiled balcony", "role": "gallery", "brighten": 1.5, "crop": 1.0}
+]

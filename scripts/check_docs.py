@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check local documentation/media targets and the generated guide contract."""
+"""Check local documentation/media targets and the generated site contract."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -22,13 +22,13 @@ def check():
             target = target.split("#", 1)[0]
             if target and "://" not in target and not (path.parent / unquote(target)).exists():
                 missing.append((str(path.relative_to(ROOT)), target))
-    guide = ROOT / "START-HERE.html"
-    parser = Links(); parser.feed(guide.read_text())
+    site = ROOT / "index.html"
+    parser = Links(); parser.feed(site.read_text())
     for target in parser.values:
         if target and "://" not in target and not target.startswith("#") and not (ROOT / unquote(target)).exists():
-            missing.append((guide.name, target))
+            missing.append((site.name, target))
     assert not missing, missing
-    assert "@@DATA@@" not in guide.read_text()
+    assert "@@DATA@@" not in site.read_text()
     print("Local documentation, gallery and download-pack links verified.")
 
 

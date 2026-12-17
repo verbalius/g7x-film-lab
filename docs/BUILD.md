@@ -16,8 +16,10 @@ python3 -m venv .venv
 
 `validate.py` checks every CUBE/PF3 hash, independently decodes the profiles,
 compares their complete dense tables with the CUBE samples, reconstructs all
-five PF3 files byte-for-byte from public build inputs, checks gray continuity,
-and verifies all 25 linked examples and final native Canon receipts.
+every PF3 file byte-for-byte from public build inputs, checks gray continuity,
+and verifies all linked examples and final native Canon receipts. Looks
+flagged `native_canon_validated: false` (Kodachrome 64, HP5 Plus, Infrared Color and the seven + looks) must not appear in
+those receipts.
 
 The original mathematical `resources/neutral-calibration.pf3` provides a public
 format calibration input. No private reference or Canon library is needed to
@@ -42,7 +44,24 @@ swift build -c release --package-path tools/FilmBake
 .venv/bin/python scripts/fit_camera.py
 .venv/bin/python scripts/examples.py
 .venv/bin/python scripts/quality.py
-.venv/bin/python scripts/guide.py
+.venv/bin/python scripts/site.py
+```
+
+`bake.py`, `fit_camera.py` and `quality.py` accept `--only <look-id>` to
+rebuild one look while keeping the others' records. Check the Kodachrome 64
+profile against Kodak's datasheet with a local copy of E-55:
+
+```sh
+.venv/bin/python -m pip install pymupdf
+.venv/bin/python scripts/check_datasheet.py /path/to/e55.pdf
+```
+
+Example photos are developed from local G7 X Mark III CR3 files, which are
+not committed or packaged. One command adds new photos and rebuilds the
+examples and site; see [Adding example photos](ADD_PHOTOS.md):
+
+```sh
+.venv/bin/python scripts/update_photos.py
 ```
 
 `FOTUFILM_SOURCE=/absolute/path/to/the/pinned/checkout` can select an existing

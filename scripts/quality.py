@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare the baked LUT with its exact numerical model, not physical film."""
 from pathlib import Path
+import argparse
 import json
 import sys
 import numpy as np
@@ -9,7 +10,7 @@ import colour
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from bake import evaluate
+from bake import evaluate, finish
 from g7xfilm.lut import LUT, read_cube
 from g7xfilm.adaptation import neutral_print_timing
 
@@ -23,20 +24,23 @@ def delta(reference, actual):
             "encoded_rgb_rmse": float(np.sqrt(np.mean((reference-actual)**2)))}
 
 
-def main():
+def main(only=None):
     rng = np.random.default_rng(49004)
     points = rng.random((8192, 3))
     manifest = json.loads((ROOT / "research/bake-manifest.json").read_text())
     engine = ROOT / "tools/FilmBake/.build/release/film-bake"
     rows = []
     for item in manifest["looks"]:
+        if only and item["id"] not in only:
+            continue
         data = json.loads((ROOT / item["display_shaper"]).read_text())
         shaped = np.interp(points, data["input_axis"], data["internal_exposure_coordinate"])
-        reference, _ = evaluate(engine, item["id"], shaped, item["id"] + "-holdout", width=128)
-        reference = neutral_print_timing(reference, data["model_gray_rgb"])
+        stock = item.get("stock", item["id"])
+        reference, _ = evaluate(engine, stock, shaped, item["id"] + "-holdout", width=128)
+        reference = finish(reference, data["model_gray_rgb"], item)
         order = rng.permutation(len(points))
-        shuffled, _ = evaluate(engine, item["id"], shaped[order], item["id"] + "-permuted", width=64)
-        shuffled = neutral_print_timing(shuffled, data["model_gray_rgb"])
+        shuffled, _ = evaluate(engine, stock, shaped[order], item["id"] + "-permuted", width=64)
+        shuffled = finish(shuffled, data["model_gray_rgb"], item)
         difference = float(np.max(np.abs(shuffled[np.argsort(order)]-reference)))
         if difference > 2e-6:
             raise ValueError(f"{item['id']}: pixel permutation changed the model by {difference}")
@@ -56,9 +60,17 @@ def main():
                "maximum_gray_rgb_spread": float(np.ptp(gray, axis=-1).max())}
         print(item["id"], row["cube65_vs_direct_model"], flush=True)
         rows.append(row)
+    path = ROOT / "research/quality.json"
+    if only and path.exists():
+        order = [x["id"] for x in manifest["looks"]]
+        kept = [x for x in json.loads(path.read_text())["looks"] if x["id"] not in only]
+        rows = sorted(kept + rows, key=lambda x: order.index(x["id"]))
     output = {"scope": "LUT interpolation and format fidelity against the project's specified spectral model + authored display adaptation. Not accuracy against physical film or measured camera output.",
               "looks": rows, "physical_film_match_measured": False, "physical_camera_output_measured": False}
-    (ROOT / "research/quality.json").write_text(json.dumps(output, indent=2) + "\n")
+    path.write_text(json.dumps(output, indent=2) + "\n")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", action="append", help="Measure only this look id; repeatable")
+    main(parser.parse_args().only)

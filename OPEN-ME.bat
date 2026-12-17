@@ -1,2 +1,2 @@
 @echo off
-start "" "%~dp0START-HERE.html"
+start "" "%~dp0index.html"

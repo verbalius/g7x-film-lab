@@ -4,7 +4,7 @@ Use the ready-made **`.pf3` profiles** in the release download. No Python, LUT c
 
 **Camera status:** the PF3 files carry the authored look as a 33³ color table. Canon's offline G7 X Mark III compiler consumes that table. Physical registration and camera-produced JPEG appearance have not yet been tested, so these camera profiles remain experimental. The steps below describe Canon's supported registration workflow.
 
-The camera has **three User Defined slots**. Keep any three of the five looks on the camera and swap one later through the same procedure. The `.cube` files are for photo/video editors; select the `.pf3` files when loading the camera.
+The camera has **three User Defined slots**. Keep any three of the fifteen looks on the camera and swap one later through the same procedure. The `.cube` files are for photo/video editors; select the `.pf3` files when loading the camera.
 
 ## 1. Get the profiles and Canon's registration app
 
@@ -19,7 +19,26 @@ Download from Canon's page and follow its installer. The registration tool is a 
 
 On a Mac, Canon's installed application is under **Applications → Canon Utilities → Picture Style File Registration Tool**. On Windows, search the Start menu for **Picture Style File Registration Tool**.
 
-Canon lists the G7 X Mark III among the registration tool's [supported cameras](https://app.ssw.imaging-saas.canon/app/en/pse.html). Its Windows release supports Windows 10/11. Its Mac 1.1.0 release lists macOS 13/14/15 and native Apple Silicon support. The native Picture Style parser was tested separately on macOS 26.4.1; that does **not** establish registration-tool USB compatibility on macOS 26. If the tool cannot detect the camera on that OS, use a computer running one of Canon's listed versions.
+Canon lists the G7 X Mark III among the registration tool's [supported cameras](https://app.ssw.imaging-saas.canon/app/en/pse.html). Its Windows release supports Windows 10/11. Its Mac 1.1.0 release lists macOS 13/14/15 and native Apple Silicon support. The native Picture Style parser was tested separately on macOS 26.4.1; that does **not** establish registration-tool USB compatibility on macOS 26. If the tool cannot detect the camera on that OS, use a computer running one of Canon's listed versions. Registering a look over USB has since worked on macOS 27.3, after installing the tool by hand as described below.
+
+### If Canon's Mac installer crashes
+
+On macOS 27.3, Canon's `psrtm1.1.0-Installer` quits straight away. Its crash report names `UniversalInstaller` and `WriteSystemInformation`. Only the installer fails, not the tool: the installer unpacks itself into a temporary folder called `CanonOFI_TEMP` and deletes it after the crash. The tool inside is an ordinary zip archive, so you can install it yourself:
+
+1. In Terminal, start a loop that copies the temporary folder while the installer runs:
+
+   ```bash
+   mkdir -p ~/canon-capture; T=$(getconf DARWIN_USER_TEMP_DIR); while true; do [ -d "$T/CanonOFI_TEMP" ] && rsync -a "$T/CanonOFI_TEMP/" ~/canon-capture/; sleep 0.05; done
+   ```
+
+2. Open Canon's installer and let it crash, then press **Ctrl-C** in Terminal to stop the loop.
+3. Unpack the tool into your own Applications folder (no administrator password needed):
+
+   ```bash
+   mkdir -p ~/Applications/"Canon Utilities" && ditto -x -k ~/canon-capture/Data/Software/"Picture Style File Registration Tool"/COMMON/COMMON.dat ~/Applications/"Canon Utilities"
+   ```
+
+4. Open **Picture Style File Registration Tool** from `~/Applications/Canon Utilities`. It is the same Canon-signed app the installer would have placed in `/Applications`. You can then delete `~/canon-capture`.
 
 ## 2. Connect the camera
 
@@ -64,7 +83,7 @@ A pointwise color LUT carries color and tone. It does not add real film grain, h
 
 ## What has been tested
 
-Canon's **actual PSE 1.33.10 native parser** accepted the neutral calibration and all five final PF3s, including full table hash readback. [Canon's offline camera compiler](../research/canon-camera-compiler-validation.json) also compiled all five full color tables for G7 X Mark III model ID `0x808`, producing distinct color data. All five profiles changed the output of Canon's separate desktop RAW engine on a public G7 X Mark III RAW. [Actual Canon renders](../examples/canon-native/) and [the measured validation report](../research/canon-native-validation.json) are included.
+Canon's **actual PSE 1.33.10 native parser** accepted the neutral calibration and the five original PF3s (Kodachrome 64, HP5 Plus, Infrared Color and the seven graded + looks were added later and have not been through these native checks), including full table hash readback. [Canon's offline camera compiler](../research/canon-camera-compiler-validation.json) also compiled all five full color tables for G7 X Mark III model ID `0x808`, producing distinct color data. All five profiles changed the output of Canon's separate desktop RAW engine on a public G7 X Mark III RAW. [The measured validation report](../research/canon-native-validation.json) is included.
 
 Separate positive controls established two paths. Canon's offline compiler for G7 X Mark III model ID `0x808` produces different camera data for identity and deliberately black dense tables; changing only the preview matrix leaves that camera data unchanged. Canon's desktop RAW renderer instead uses the parametric curve/matrix representation. The supplied native-render examples measure that desktop approximation, and are not a camera-table or real-film accuracy measurement.
 

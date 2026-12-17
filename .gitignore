@@ -8,6 +8,11 @@ __pycache__/
 dist/
 private/
 *.CR3
+*.cr3
+*.CR2
+*.cr2
+*.DNG
+*.dng
 *.FIR
 *.dmg
 *.pkg
@@ -15,3 +20,6 @@ private/
 **/calibration-factors*
 *.egg-info/
 build/
+
+# Canon preset Picture Style files kept locally for reference; never packaged
+profiles/canon-*.pf3

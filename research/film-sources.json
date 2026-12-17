@@ -202,6 +202,109 @@
       },
       "physical_camera_match_tested": false,
       "physical_film_match_tested_by_this_project": false
+    },
+    {
+      "id": "kodachrome64",
+      "display_name": "Kodak Kodachrome 64",
+      "source_path": "Sources/FotufilmCore/Stocks/kodachrome64.json",
+      "source_url": "https://github.com/DhaliwalX/fotufilm-engine/blob/3a789c436716c902654f248166ebb4f580611146/Sources/FotufilmCore/Stocks/kodachrome64.json",
+      "size_bytes": 187551,
+      "sha256": "5a5c491c469249e4e2f40b0b8f793eada29398d7f455aa5732870903b967591b",
+      "license": "CC-BY-SA-4.0",
+      "copyright": "Copyright 2026 MUAStudio Inc.",
+      "attribution_name": "Fotufilm",
+      "attribution_url": "https://fotufilm.com",
+      "manufacturer_publication": "E-55",
+      "manufacturer_pdf": null,
+      "manufacturer_pdf_note": "Kodak E-55 (June 2009). Discontinued product; no current Kodak URL was verified. A local copy was used for research/kodachrome64-datasheet-check.json and is not redistributed.",
+      "source_asset_provenance": "Fotufilm runtime film profile by MUAStudio Inc.; released under CC BY-SA 4.0. Sampled characteristic curves preserve digitized Kodak E-55 density records with C1 interpolation. The first and last 12 points of each record provide monotonic extrapolation outside the published range. Runtime rendering data only. See licenses/FILM-PROFILES.txt. Edge inscriptions and approximate physical placement follow the manufacturer documents and developed-film photographs in edgePrinting.sources; see docs/print-frame-model.md.",
+      "is_monochrome": false,
+      "is_reversal": true,
+      "characteristic_sample_counts": [
+        898,
+        898,
+        898
+      ],
+      "spectral_kind": "samples",
+      "spectral_samples_per_record": [
+        81,
+        81,
+        81
+      ],
+      "development_metadata": null,
+      "datasheet_check": "research/kodachrome64-datasheet-check.json",
+      "physical_camera_match_tested": false,
+      "physical_film_match_tested_by_this_project": false
+    },
+    {
+      "id": "hp5plus400",
+      "display_name": "Ilford HP5 Plus",
+      "source_path": "Sources/FotufilmCore/Stocks/hp5plus400.json",
+      "source_url": "https://github.com/DhaliwalX/fotufilm-engine/blob/3a789c436716c902654f248166ebb4f580611146/Sources/FotufilmCore/Stocks/hp5plus400.json",
+      "size_bytes": 413177,
+      "sha256": "c6a9db0f138409eccc86f2fd019bafd3df57e491e43eaff54f84b828b03f8cec",
+      "license": "CC-BY-SA-4.0",
+      "copyright": "Copyright 2026 MUAStudio Inc.",
+      "attribution_name": "Fotufilm",
+      "attribution_url": "https://fotufilm.com",
+      "manufacturer_publication": "HP5 PLUS Technical Information (Nov 2018)",
+      "manufacturer_pdf": null,
+      "source_asset_provenance": "Fotufilm runtime film profile by MUAStudio Inc.; released under CC BY-SA 4.0. Sampled characteristic curves preserve digitized Ilford HP5 Plus TI (Nov 2018) density records with C1 interpolation. The first and last 12 points of each record provide monotonic extrapolation outside the published range. Runtime rendering data only. See licenses/FILM-PROFILES.txt. Edge inscriptions and approximate physical placement follow the manufacturer references in edgePrinting.sources; see docs/print-frame-model.md. Sheet-notch metadata follows Ilford Notch Codes Guide; see sheetNotches.source. The DX edge barcode encodes the DX number cited in edgePrinting.dx.source.",
+      "is_monochrome": true,
+      "is_reversal": false,
+      "characteristic_sample_counts": [
+        963,
+        963,
+        963
+      ],
+      "spectral_kind": "measured",
+      "spectral_samples_per_record": [
+        81,
+        81,
+        81
+      ],
+      "development_metadata": {
+        "agitation": "intermittent agitation",
+        "developer": "ILFORD ILFOTEC HC 1+31",
+        "source": "ILFORD HP5 PLUS Technical Information (Nov 2018)",
+        "sourcePage": 3,
+        "temperatureC": 20
+      },
+      "physical_camera_match_tested": false,
+      "physical_film_match_tested_by_this_project": false,
+      "manufacturer_pdf_note": "Publication named by the upstream profile; not retrieved or checked by this project."
+    },
+    {
+      "id": "infraredcolor",
+      "display_name": "Fotufilm Infrared Color",
+      "source_path": "Sources/FotufilmCore/Stocks/infraredcolor.json",
+      "source_url": "https://github.com/DhaliwalX/fotufilm-engine/blob/3a789c436716c902654f248166ebb4f580611146/Sources/FotufilmCore/Stocks/infraredcolor.json",
+      "size_bytes": 185015,
+      "sha256": "06ebf090877b6109a752a70ebd477db4f3b0fd023b382ebb61af213e34d27329",
+      "license": "CC-BY-SA-4.0",
+      "copyright": "Copyright 2026 MUAStudio Inc.",
+      "attribution_name": "Fotufilm",
+      "attribution_url": "https://fotufilm.com",
+      "manufacturer_publication": null,
+      "manufacturer_pdf": null,
+      "source_asset_provenance": "Fotufilm runtime film profile by MUAStudio Inc.; released under CC BY-SA 4.0. Contains rendering parameters and spectral samples only. See licenses/FILM-PROFILES.txt.",
+      "is_monochrome": false,
+      "is_reversal": true,
+      "characteristic_sample_counts": [
+        898,
+        898,
+        898
+      ],
+      "spectral_kind": "samples",
+      "spectral_samples_per_record": [
+        81,
+        81,
+        81
+      ],
+      "development_metadata": null,
+      "physical_camera_match_tested": false,
+      "physical_film_match_tested_by_this_project": false,
+      "manufacturer_pdf_note": "Creative Fotufilm stock; upstream names no manufacturer publication."
     }
   ],
   "recommendations": {
